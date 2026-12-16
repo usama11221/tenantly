@@ -1,0 +1,24 @@
+# One-click backend deploy on Render: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: tenantly-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        value: https://usama11221.github.io
+      - key: AI_MONTHLY_QUOTA
+        value: "200"
+      # Add ONE of these in the Render dashboard (free tiers available). Without a key the AI runs in demo mode.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
