@@ -1,0 +1,10 @@
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+@Entity('organizations')
+export class Organization {
+  @PrimaryGeneratedColumn('uuid') id: string;
+  @Column() name: string;
+  @Column({ unique: true }) slug: string;
+  @Column({ default: '#b8f5d0' }) color: string;
+  @CreateDateColumn() createdAt: Date;
+}
